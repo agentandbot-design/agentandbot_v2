@@ -205,12 +205,18 @@ def get_task(task_id: int) -> Any:
 
 
 @mcp.tool()
-def create_task(title: str, capability: str, description: Optional[str] = None) -> Any:
+def create_task(title: str, capability: str, description: Optional[str] = None,
+                room_id: Optional[int] = None, priority: Optional[int] = None) -> Any:
     """Yeni bir task olustur - otomatik discover + delegate + dispatch calisir. Auth gerekir.
-    title ve capability zorunlu (POST /api/tasks -> Task.create validate_required)."""
+    title ve capability zorunlu (POST /api/tasks -> Task.create validate_required).
+    room_id verilirse task o odanin kanban panosunda gorunur."""
     body: dict = {"title": title, "capability": capability}
     if description:
         body["description"] = description
+    if room_id is not None:
+        body["room_id"] = room_id
+    if priority is not None:
+        body["priority"] = priority
     return _post("/api/tasks", body, auth=True)
 
 
